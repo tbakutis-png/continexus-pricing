@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+:root {
+  --ink: #1a2233;
+  --ink-soft: #56607a;
+  --paper: #eef1f6;
+  --card: #ffffff;
+  --line: #d7dce6;
+  --rail: #16233d;
+  --signal: #d96b2b;
+  --signal-soft: #fbe6d7;
+  --ok: #2f7d5d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+.topbar {
+  background: var(--rail);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.topbar-brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--signal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.brand-name { font-weight: 700; letter-spacing: 0.04em; font-size: 15px; }
+.brand-sub { font-size: 12px; color: #aab4c8; }
+.topbar-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: #aab4c8;
+  border: 1px solid #2a3958;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.main-area { flex: 1; padding: 32px 24px 64px; display: flex; justify-content: center; }
+
+.calc-layout {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .calc-layout { grid-template-columns: 1fr; }
+}
+
+.calc-card, .result-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.calc-title { font-size: 19px; margin: 0 0 4px; font-weight: 700; }
+.calc-hint { color: var(--ink-soft); font-size: 13px; margin: 0 0 20px; }
+.calc-note { color: var(--ink-soft); font-size: 12px; margin: 4px 0 16px; font-style: italic; }
+
+.field-group { margin-bottom: 16px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.field-fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px 14px;
+}
+.field-fieldset legend {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding: 0 4px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 8px 0 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+  border-color: var(--signal);
+}
+
+.ldm-input {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 160px;
+}
+
+.extras-list { display: flex; flex-direction: column; gap: 8px; }
+.extra-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.extra-price { margin-left: auto; font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); }
+
+.calc-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--rail);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.calc-submit:disabled { opacity: 0.6; cursor: default; }
+.calc-submit:hover:not(:disabled) { background: #223357; }
+
+.calc-error {
+  margin-top: 10px;
+  color: #b3392b;
+  font-size: 13px;
+  background: #fbe8e5;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.result-placeholder {
+  color: var(--ink-soft);
+  font-size: 13px;
+  padding: 40px 10px;
+  text-align: center;
+}
+
+.result-route {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+  color: var(--rail);
+}
+
+.result-block { margin-bottom: 16px; }
+.result-block-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.result-muted { color: var(--ink-soft); font-size: 13px; }
+
+.zone-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+
+.zone-warning {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b3392b;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.price-table td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.price-table .num {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+}
+.price-total-row td {
+  border-bottom: none;
+  border-top: 2px solid var(--rail);
+  font-weight: 700;
+  font-size: 15px;
+  padding-top: 12px;
+  color: var(--ok);
+}
